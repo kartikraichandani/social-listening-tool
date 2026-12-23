@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Chhattisgarh Social Intelligence</title>
+    
+    <!-- Font & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #E95C2B;
+            --primary-hover: #D94E20;
+            --primary-light: #FFF3EE;
+            --bg: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --border: #E5E7EB;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --success: #059669;
+            --danger: #DC2626;
+            --dark: var(--text-primary);
+            --gray-50: var(--bg);
+            --gray-100: #F3F4F6;
+            --gray-200: var(--border);
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .back-btn {
+            background: var(--gray-100);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--gray-200);
+        }
+        
+        .search-box {
+            flex: 1;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            height: 44px;
+            padding: 12px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .search-input:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 0;
+            border-color: var(--primary);
+        }
+        
+        .search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .search-btn:hover {
+            background: var(--primary-hover);
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .search-info {
+            background: var(--card-bg);
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        
+        .search-info h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            letter-spacing: -0.01em;
+        }
+        
+        .search-info .keyword {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .results-count {
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .feeds-section {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        
+        .feed-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .feed-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+        }
+        
+        .feed-header h3 {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge.positive {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge.medium {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+        
+        .feed-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .tweet-item, .news-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: background 0.2s;
+        }
+        
+        .tweet-item:hover, .news-item:hover {
+            background: var(--gray-50);
+        }
+        
+        .tweet-item:last-child, .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+        
+        .item-author {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+        
+        .item-date {
+            color: var(--gray-500);
+            font-size: 12px;
+        }
+        
+        .item-content {
+            color: var(--gray-700);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .item-footer {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .item-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+        
+        .item-link:hover {
+            color: var(--primary-hover);
+        }
+        
+        .chatbot-sidebar {
+            position: sticky;
+            top: 88px;
+            height: calc(100vh - 112px);
+        }
+        
+        .chatbot-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .chatbot-header i {
+            font-size: 24px;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .chatbot-message {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .message-bot, .message-user {
+            padding: 12px 16px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .message-bot {
+            background: var(--gray-100);
+            color: var(--dark);
+            align-self: flex-start;
+        }
+        
+        .message-user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+        }
+        
+        .chatbot-input-area {
+            padding: 16px;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chatbot-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chatbot-input:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 0;
+            border-color: var(--primary);
+        }
+        
+        .chatbot-send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .chatbot-send-btn:hover {
+            background: var(--primary-hover);
+        }
+        
+        .chatbot-send-btn:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-400);
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-400);
+        }
+        
+        .loading i,
+        .loading .ti {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .ti { display: inline-block; vertical-align: middle; }
+        .back-btn .ti, .search-btn .ti { font-size: 18px; }
+        .feed-header .ti { font-size: 20px; }
+        .chatbot-header .ti { font-size: 24px; }
+        .chatbot-send-btn .ti { font-size: 18px; }
+        .empty-state .ti { font-size: 48px; display: block; margin: 0 auto 16px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .ti-spin { animation: spin 1s linear infinite; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <button class="back-btn" onclick="window.location.href='/dashboard/'">
+                Back to Dashboard
+            </button>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search topics, news, tweets..." value="{{ keyword }}">
+                <button class="search-btn" onclick="performSearch()">
+                    Search
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search Info -->
+        <div class="search-info">
+            <h2>
+                Search results for: <span class="keyword" id="keywordDisplay">{{ keyword }}</span>
+            </h2>
+            <div class="results-count">
+                <span id="totalCount">Loading...</span>
+            </div>
+        </div>
+        
+        <!-- Main Grid: Feeds + Chatbot -->
+        <div class="main-content">
+            <!-- Feeds Section -->
+            <div class="feeds-section">
+                <!-- Twitter Feed -->
+                <div class="feed-card">
+                    <div class="feed-header">
+                        <h3>
+                            Twitter Feed
+                        </h3>
+                        <span class="badge medium" id="tweetCount">0</span>
+                    </div>
+                    <div class="feed-content" id="twitterFeed">
+                        <div class="loading">
+                            <p>Loading tweets...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News Feed -->
+                <div class="feed-card">
+                    <div class="feed-header">
+                        <h3>
+                            News Feed
+                        </h3>
+                        <span class="badge medium" id="newsCount">0</span>
+                    </div>
+                    <div class="feed-content" id="newsFeed">
+                        <div class="loading">
+                            <p>Loading news...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chatbot Sidebar -->
+            <div class="chatbot-sidebar">
+                <div class="chatbot-container">
+                    <div class="chatbot-header">
+                        <div>
+                            <div style="font-size: 16px; font-weight: 600;">AI Assistant</div>
+                            <div style="font-size: 12px; opacity: 0.95; font-weight: 400;">Ask about Chhattisgarh issues</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chatbot-messages" id="chatMessages">
+                        <div class="chatbot-message">
+                            <div class="message-bot">
+                                👋 Hi! I'm your Chhattisgarh Social Intelligence AI. Ask me anything about the search results or Chhattisgarh!
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chatbot-input-area">
+                        <input type="text" class="chatbot-input" id="chatInput" placeholder="Ask about these results...">
+                        <button class="chatbot-send-btn" id="chatSendBtn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const currentKeyword = "{{ keyword }}";
+        let isWaitingForResponse = false;
+        
+        function initLucideIcons() { /* Tabler icons need no init */ }
+        
+        // Load results on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initLucideIcons();
+            loadResults(currentKeyword);
+            setupChatbot();
+        });
+        
+        function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (keyword) {
+                window.location.href = `/dashboard/search/?keyword=${encodeURIComponent(keyword)}`;
+            }
+        }
+        
+        // Allow Enter key for search
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        async function loadResults(keyword) {
+            try {
+                const apiUrl = `/dashboard/api/top-content/?keyword=${encodeURIComponent(keyword)}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                // Load Twitter Feed
+                const twitterFeed = document.getElementById('twitterFeed');
+                if (data.tweets && data.tweets.length > 0) {
+                    twitterFeed.innerHTML = data.tweets.map(tweet => {
+                        const sentiment = (tweet.sentiment || '').toLowerCase();
+                        const showSentiment = sentiment && sentiment !== 'neutral';
+                        const likes = tweet.likes ?? tweet.favorite_count ?? 0;
+                        return `
+                        <div class="tweet-item">
+                            <div class="item-header">
+                                ${tweet.username && tweet.username.toLowerCase() !== 'unknown' && tweet.username.toLowerCase() !== 'chhattisgarhuser' ? `<span class="item-author">@${tweet.username}</span>` : ''}
+                                <span class="item-date">${formatDate(tweet.created_at)}</span>
+                            </div>
+                            <div class="item-content">${tweet.text}</div>
+                            <div class="item-footer">
+                                ${showSentiment ? `<span class="badge ${getSentimentClass(tweet.sentiment)}">${tweet.sentiment}</span>` : ''}
+                                ${likes != null ? `<span style="color: var(--gray-600); font-size: 12px;">❤️ ${likes}</span>` : ''}
+                                ${tweet.url ? `<a href="${tweet.url}" target="_blank" rel="noopener noreferrer" class="item-link">View Tweet</a>` : ''}
+                            </div>
+                        </div>
+                    `}).join('');
+                    document.getElementById('tweetCount').textContent = data.tweets.length;
+                } else {
+                    twitterFeed.innerHTML = '<div class="empty-state"><p>No tweets found for this search</p></div>';
+                    document.getElementById('tweetCount').textContent = '0';
+                }
+                
+                // Load News Feed
+                const newsFeed = document.getElementById('newsFeed');
+                if (data.news && data.news.length > 0) {
+                    newsFeed.innerHTML = data.news.map(news => {
+                        const sentiment = (news.sentiment || '').toLowerCase();
+                        const showSentiment = sentiment && sentiment !== 'neutral';
+                        return `
+                        <div class="news-item">
+                            <div class="item-header">
+                                <span class="item-author">${news.source || news.keyword || 'News Source'}</span>
+                                <span class="item-date">${formatDate(news.date || news.publish_date)}</span>
+                            </div>
+                            <h4 style="color: var(--dark); font-size: 15px; font-weight: 600; margin: 8px 0;">${news.title}</h4>
+                            ${news.content || news.description ? `<div class="item-content">${news.content || news.description}</div>` : ''}
+                            <div class="item-footer">
+                                ${showSentiment ? `<span class="badge ${getSentimentClass(news.sentiment)}">${news.sentiment}</span>` : ''}
+                                ${news.url ? `<a href="${news.url}" target="_blank" rel="noopener noreferrer" class="item-link">Read Full Article</a>` : ''}
+                            </div>
+                        </div>
+                    `}).join('');
+                    document.getElementById('newsCount').textContent = data.news.length;
+                } else {
+                    newsFeed.innerHTML = '<div class="empty-state"><p>No news found for this search</p></div>';
+                    document.getElementById('newsCount').textContent = '0';
+                }
+                
+                // Update total count
+                const total = (data.tweets?.length || 0) + (data.news?.length || 0);
+                document.getElementById('totalCount').textContent = `${total} results found`;
+                initLucideIcons();
+                
+            } catch (error) {
+                console.error('Error loading results:', error);
+                document.getElementById('twitterFeed').innerHTML = '<div class="empty-state" style="color: var(--danger);"><p>Error loading tweets</p></div>';
+                document.getElementById('newsFeed').innerHTML = '<div class="empty-state" style="color: var(--danger);"><p>Error loading news</p></div>';
+                initLucideIcons();
+            }
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return 'Recently';
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffHours = Math.floor((now - date) / (1000 * 60 * 60));
+            
+            if (diffHours < 1) return 'Just now';
+            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffHours < 48) return 'Yesterday';
+            return date.toLocaleDateString();
+        }
+        
+        function getSentimentClass(sentiment) {
+            if (!sentiment) return 'medium';
+            const s = sentiment.toLowerCase();
+            if (s.includes('positive')) return 'positive';
+            if (s.includes('negative')) return 'danger';
+            return 'medium';
+        }
+        
+        // ===== CHATBOT FUNCTIONALITY =====
+        function setupChatbot() {
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            
+            chatSendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !isWaitingForResponse) {
+                    sendMessage();
+                }
+            });
+        }
+        
+        async function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message || isWaitingForResponse) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+            isWaitingForResponse = true;
+            document.getElementById('chatSendBtn').disabled = true;
+            
+            // Add loading indicator
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'chatbot-message';
+            loadingDiv.id = 'loading-message';
+            loadingDiv.innerHTML = '<div class="message-bot">Searching...</div>';
+            document.getElementById('chatMessages').appendChild(loadingDiv);
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+            initLucideIcons();
+            
+            try {
+                const response = await fetch('/chatbot/ask/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({ question: message })
+                });
+                
+                const data = await response.json();
+                
+                // Remove loading indicator
+                const loading = document.getElementById('loading-message');
+                if (loading) loading.remove();
+                
+                // Add bot response
+                if (data.answer) {
+                    addMessage(data.answer, 'bot');
+                } else {
+                    addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+                }
+                
+            } catch (error) {
+                console.error('Chatbot error:', error);
+                const loading = document.getElementById('loading-message');
+                if (loading) loading.remove();
+                addMessage('Sorry, I could not connect to the server.', 'bot');
+            } finally {
+                isWaitingForResponse = false;
+                document.getElementById('chatSendBtn').disabled = false;
+                chatInput.focus();
+            }
+        }
+        
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chatbot-message';
+            messageDiv.innerHTML = `<div class="message-${sender}">${text}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Reload data when page becomes visible again (e.g., switching tabs)
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && currentKeyword) {
+                console.log('Page is visible, reloading results for:', currentKeyword);
+                loadResults(currentKeyword);
+            }
+        });
+    </script>
+</body>
+</html>

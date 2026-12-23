@@ -1,5 +1,7 @@
 # Social Listening Tool
 
+**Live demo:** https://social-listening-tool-d0cp.onrender.com (free hosting, so the first load can take about a minute)
+
 A Django dashboard that collects news articles and tweets about Chhattisgarh and turns them into analytics.
 
 ## Features
